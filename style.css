@@ -1,0 +1,500 @@
+
+/* =====================================
+   CONFIGURAÇÕES GERAIS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.8), transparent 18%),
+        radial-gradient(circle at 85% 15%, rgba(255,255,255,0.6), transparent 20%),
+        linear-gradient(135deg, #9bd8ff, #c7b5ff, #ffd5e8, #fff0d9);
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* =====================================
+   CARTÃO PRINCIPAL
+===================================== */
+
+#jogo {
+    width: 100%;
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+}
+
+.cartao {
+    position: relative;
+    background: rgba(255, 255, 255, 0.94);
+    padding: 35px 25px;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow:
+        0 15px 45px rgba(75, 76, 150, 0.20),
+        0 0 25px rgba(255,255,255,0.5);
+    border: 2px solid rgba(255,255,255,0.85);
+    animation: aparecer 0.5s ease;
+    overflow: hidden;
+}
+
+/* Brilho decorativo */
+
+.cartao::before {
+    content: "✦";
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    color: #e6a6d8;
+    font-size: 24px;
+    opacity: 0.8;
+}
+
+.cartao::after {
+    content: "✧";
+    position: absolute;
+    bottom: 12px;
+    left: 20px;
+    color: #a8a2ec;
+    font-size: 25px;
+    opacity: 0.8;
+}
+
+/* =====================================
+   TEXTOS
+===================================== */
+
+h1 {
+    color: #8655a8;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #9a5da8;
+    margin-bottom: 18px;
+}
+
+h3 {
+    color: #a65c9d;
+    margin: 15px 0;
+}
+
+p {
+    color: #66566b;
+    line-height: 1.7;
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+.emoji {
+    font-size: 60px;
+    margin: 20px 0;
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+.destaque {
+    color: #b45c9a;
+    font-weight: bold;
+}
+
+/* =====================================
+   BOTÕES
+===================================== */
+
+button {
+    background: linear-gradient(120deg, #ed91c2, #a982df, #7c9ee8);
+    border: none;
+    color: white;
+    padding: 14px 22px;
+    margin: 7px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(150, 100, 180, 0.22);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 8px 20px rgba(150, 100, 180, 0.32);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.opcao {
+    display: block;
+    width: 100%;
+    max-width: 380px;
+    margin: 12px auto;
+    background: linear-gradient(120deg, #b88cdd, #8d9de0);
+}
+
+/* =====================================
+   FEEDBACK E PROGRESSO
+===================================== */
+
+.feedback {
+    background: linear-gradient(135deg, #fff0f7, #f0edff);
+    padding: 18px;
+    border-radius: 18px;
+    margin: 18px 0;
+    color: #8d5187;
+    line-height: 1.6;
+    border: 1px solid #f2d5ee;
+}
+
+.progresso {
+    color: #9270b2;
+    font-size: 13px;
+    margin-bottom: 18px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.coracoes {
+    color: #e77cab;
+    font-size: 23px;
+    margin: 15px;
+    letter-spacing: 5px;
+    animation: brilho 2s infinite;
+}
+
+/* =====================================
+   GALERIA DE FOTOGRAFIAS
+===================================== */
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-width: 600px;
+    margin: 25px auto;
+}
+
+.galeria img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 17px;
+    border: 4px solid white;
+    box-shadow: 0 5px 16px rgba(70, 50, 100, 0.18);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.galeria img:hover {
+    transform: scale(1.04) rotate(-1deg);
+    box-shadow: 0 8px 22px rgba(100, 60, 130, 0.25);
+}
+
+.legenda {
+    color: #9b579b;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.mensagem-final {
+    font-size: 18px;
+    color: #a34b91;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+/* =====================================
+   FASE BÔNUS - CENÁRIO
+===================================== */
+
+.area-jogo {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    margin: 20px auto;
+    background:
+        radial-gradient(circle at 20% 20%, #ffffff 0 2px, transparent 3px),
+        radial-gradient(circle at 75% 30%, #ffffff 0 2px, transparent 3px),
+        linear-gradient(#80c9fa, #c9edff 75%, #e6f8ff);
+    background-size: 90px 80px, 120px 100px, auto;
+    border: 3px solid #ffffff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(70, 130, 180, 0.18);
+}
+
+/* Nuvens */
+
+.area-jogo::before {
+    content: "☁️        ☁️             ☁️";
+    position: absolute;
+    top: 18px;
+    left: 0;
+    width: 100%;
+    color: white;
+    font-size: 28px;
+    white-space: pre;
+    animation: nuvens 12s linear infinite alternate;
+}
+
+/* Montanhas ao fundo */
+
+.area-jogo::after {
+    content: "";
+    position: absolute;
+    bottom: 28px;
+    left: -5%;
+    width: 110%;
+    height: 75px;
+    background: #a5dca8;
+    clip-path: polygon(0 100%, 0 75%, 18% 15%, 35% 75%, 55% 20%, 75% 75%, 90% 30%, 100% 75%, 100% 100%);
+    z-index: 0;
+}
+
+/* Gramado */
+
+.chao-jogo {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 35px;
+    background: linear-gradient(#8bd69a, #55b879);
+    border-top: 4px solid #c0f0a5;
+    z-index: 1;
+}
+
+/* Casal caminhando */
+
+.casal-jogo {
+    position: absolute;
+    bottom: 30px;
+    left: 10px;
+    font-size: 36px;
+    white-space: nowrap;
+    z-index: 3;
+    filter: drop-shadow(0 4px 3px rgba(50,50,50,0.15));
+    transition: left 0.15s, bottom 0.2s;
+}
+
+/* Corações espalhados */
+
+.coracao-coleta {
+    position: absolute;
+    font-size: 27px;
+    z-index: 2;
+    filter: drop-shadow(0 3px 4px rgba(200, 70, 120, 0.25));
+    animation: flutuar 1.5s ease-in-out infinite;
+}
+
+/* Controles */
+
+.controles-jogo {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.controles-jogo button {
+    background: linear-gradient(135deg, #ed91c2, #a982df);
+    color: white;
+    border: 2px solid white;
+    border-radius: 15px;
+    padding: 12px 22px;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(100, 70, 150, 0.2);
+}
+
+.controles-jogo button:active {
+    transform: scale(0.92);
+}
+
+.texto-jogo {
+    text-align: center;
+    color: #8b4770;
+    font-weight: bold;
+}
+
+/* =====================================
+   PAINEL DE ENERGIA DO FOGUETE
+===================================== */
+
+.painel-foguete {
+    background: linear-gradient(135deg, #e7e4ff, #ffe5f2);
+    border: 2px solid white;
+    border-radius: 20px;
+    padding: 12px;
+    margin: 15px auto;
+    max-width: 330px;
+    box-shadow: 0 5px 15px rgba(120, 90, 160, 0.12);
+}
+
+.painel-foguete .emoji {
+    font-size: 48px;
+    margin: 5px;
+}
+
+.painel-foguete p {
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #8655a8;
+}
+
+#progressoFoguete {
+    font-size: 25px;
+    letter-spacing: 4px;
+    min-height: 35px;
+    animation: brilho 2s infinite;
+}
+
+/* =====================================
+   DECOLAGEM
+===================================== */
+
+.foguete-decolagem {
+    display: inline-block;
+    animation: decolar 2.5s ease-in-out infinite;
+    filter: drop-shadow(0 8px 8px rgba(120, 90, 180, 0.2));
+}
+
+/* =====================================
+   ANIMAÇÕES
+===================================== */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes brilho {
+    0%, 100% {
+        opacity: 1;
+        filter: brightness(1);
+    }
+
+    50% {
+        opacity: 0.75;
+        filter: brightness(1.2);
+    }
+}
+
+@keyframes nuvens {
+    from {
+        transform: translateX(-8px);
+    }
+
+    to {
+        transform: translateX(15px);
+    }
+}
+
+@keyframes decolar {
+    0% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    35% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+
+    70% {
+        transform: translateY(-55px) rotate(-3deg);
+    }
+
+    100% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 0.35;
+    }
+}
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 500px) {
+    body {
+        padding: 10px;
+    }
+
+    .cartao {
+        padding: 28px 16px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+
+    .emoji {
+        font-size: 48px;
+    }
+
+    .galeria {
+        gap: 10px;
+    }
+
+    .galeria img {
+        height: 135px;
+    }
+
+    .area-jogo {
+        height: 230px;
+    }
+
+    .casal-jogo {
+        font-size: 30px;
+    }
+
+    .controles-jogo button {
+        padding: 11px 19px;
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 350px) {
+    .galeria img {
+        height: 110px;
+    }
+
+    .coracoes {
+        font-size: 19px;
+        letter-spacing: 2px;
+    }
+}
+
